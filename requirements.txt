@@ -1,0 +1,22 @@
+# Ortak bağımlılıklar (GPU'ya özel paketler kurulum\kur.bat tarafından seçilir)
+numpy>=1.26,<3
+opencv-python>=4.9
+onnx>=1.16
+scipy>=1.11
+soundfile>=0.12
+soxr>=0.3.7
+sounddevice>=0.4.6
+pyvirtualcam>=0.11
+cv2-enumerate-cameras>=1.1
+PySide6>=6.6
+faiss-cpu>=1.8
+scikit-learn>=1.3
+sentencepiece>=0.2
+pyaudiowpatch>=0.2.12; sys_platform == "win32"
+tqdm
+requests
+
+# GPU'ya göre (kur.bat otomatik seçer):
+#   AMD / Intel / diğer DirectX 12 kartlar : onnxruntime-directml + torch-directml
+#   NVIDIA                                  : onnxruntime-gpu + torch (CUDA)
+#   GPU yok                                 : onnxruntime + torch (CPU)

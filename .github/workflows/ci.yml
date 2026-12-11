@@ -1,0 +1,29 @@
+name: Testler
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false          # demo paketleri (Git LFS) testlerde gerekmez
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Bağımlılıklar (modelsiz testler için yeterli olanlar)
+        run: |
+          python -m pip install --upgrade pip
+          pip install "numpy>=1.26,<3" opencv-python-headless onnx onnxruntime scipy soundfile soxr sentencepiece
+          pip install -r requirements-dev.txt
+      - name: Ruff
+        run: ruff check .
+      - name: Birim testleri
+        run: pytest

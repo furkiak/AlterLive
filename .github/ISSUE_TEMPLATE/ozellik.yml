@@ -1,0 +1,25 @@
+name: Özellik önerisi
+description: Yeni bir özellik veya iyileştirme öner
+labels: ["öneri"]
+body:
+  - type: textarea
+    id: sorun
+    attributes:
+      label: Hangi sorunu çözüyor?
+    validations:
+      required: true
+  - type: textarea
+    id: oneri
+    attributes:
+      label: Önerin
+    validations:
+      required: true
+  - type: checkboxes
+    id: ilke
+    attributes:
+      label: İlkeler
+      options:
+        - label: Öneri her şeyin bilgisayarda kalması ilkesini bozmuyor (bulut, hesap, telemetri yok).
+          required: true
+        - label: Öneri rıza ve filigran korumalarını zayıflatmıyor.
+          required: true

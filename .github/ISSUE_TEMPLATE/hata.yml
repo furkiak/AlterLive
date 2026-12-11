@@ -1,0 +1,36 @@
+name: Hata bildirimi
+description: Bir şey çalışmıyor veya beklenmedik davranıyor
+labels: ["hata"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Kişilerin yüzünü veya sesini içeren dosya ekleme. Gerekirse sorunu demo karakter Nova ile yeniden üret.
+  - type: textarea
+    id: ne_oldu
+    attributes:
+      label: Ne oldu?
+      description: Ne yaptın, ne bekliyordun, ne oldu?
+    validations:
+      required: true
+  - type: textarea
+    id: adimlar
+    attributes:
+      label: Yeniden üretme adımları
+      placeholder: |
+        1. Canlı sayfasında ...
+        2. ...
+  - type: dropdown
+    id: ozellik
+    attributes:
+      label: İlgili özellik
+      options: [Yüz değiştirme, Ses dönüştürme, Anında çeviri, Altyazı, Yüz eğitimi, Ses eğitimi, Kurulum, Diğer]
+    validations:
+      required: true
+  - type: textarea
+    id: rapor
+    attributes:
+      label: Tanılama raporu
+      description: "Ayarlar → Destek → Tanılama raporu oluştur. Dosyayı buraya sürükle veya içeriğini yapıştır."
+    validations:
+      required: true

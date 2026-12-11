@@ -1,0 +1,10 @@
+# ROCm eğitim ortamı (.venv-rocm) için: eğitim süreçlerinin ihtiyaç duyduğu paketler.
+# PyTorch ve ROCm SDK'yı kurulum\egitim_rocm_kur.bat AMD'nin deposundan ayrıca kurar.
+numpy>=1.26,<3
+opencv-python>=4.9
+onnx>=1.16
+onnxruntime-directml>=1.20
+scipy>=1.11
+soundfile>=0.12
+soxr>=0.3.7
+scikit-learn>=1.3

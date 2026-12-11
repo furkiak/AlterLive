@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.pyc
+models/
+profiles/
+logs/
+test_verisi/
+kurulum/unitycapture/
+ayarlar.json
+*.tmp
+*.part
+.venv-rocm/
+.python/
+demo_veri/
+kayitlar/
+
+# geliştirme
+.pytest_cache/
+.ruff_cache/
+*.srt
+
+# kişisel geliştirme takibi (yerelde kalır)
+takip.html
+takip.json
+takip_ac.bat
+tools/takip.py
+tools/takip_sunucu.py

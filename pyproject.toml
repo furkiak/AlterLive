@@ -1,0 +1,44 @@
+[project]
+name = "alterlive"
+dynamic = ["version"]
+description = "Yerel, gerçek zamanlı yüz ve ses dönüştürme, anında konuşma çevirisi ve altyazı"
+readme = "README.md"
+keywords = ["face-swap", "voice-conversion", "speech-translation", "subtitles", "virtual-camera", "onnxruntime", "directml"]
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+
+[project.urls]
+Homepage = "https://github.com/furkiak/AlterLive"
+Issues = "https://github.com/furkiak/AlterLive/issues"
+Changelog = "https://github.com/furkiak/AlterLive/blob/main/CHANGELOG.md"
+
+[tool.setuptools.dynamic]
+version = { attr = "alterlive.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = [".python", ".venv-rocm", "kurulum/unitycapture"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP"]
+ignore = [
+    "E501",    # uzun satırlar: Türkçe açıklamalı satırlar bilerek 120'yi aşabiliyor
+    "E731",    # kısa lambda atamaları
+    "E741",    # model kodunda katman değişkeni "l"
+    "E702",
+    "B007",
+    "B008",
+    "B023",    # geri çağrılar aynı turda kullanılıyor
+    "B905",
+    "UP006",
+    "UP035",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tools/*" = ["E402", "F841"]
