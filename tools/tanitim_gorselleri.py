@@ -283,6 +283,15 @@ def ekran_goruntuleri(sonra: np.ndarray, ms: float, tr: str, en: str, altyazi: l
     p.grab().save(str(HEDEF / "ekran_altyazi.png"))
     p._durum_guncelle()
 
+    # tanıtım görüntüsünde geliştirme makinesine özgü bilgi görünmesin: genel cihaz adı, temiz kurulum durumu
+    from alterlive.core import kurulum
+    kurulum.sanal_kamera_durumu = lambda: kurulum.Durum(
+        True, f"Kurulu: \"{kurulum.SANAL_KAMERA_ADI}\" (64 ve 32 bit uygulamalar)")
+    p.kurulum.yenile()
+    from alterlive.arayuz.studyo import SesKayitPanel
+    for panel in p.studyo.findChildren(SesKayitPanel):
+        panel.mikrofon.clear()
+        panel.mikrofon.addItem("Mikrofon (USB)", 0)
     for anahtar, ad in (("ses", "ekran_ses_profilleri"), ("studyo", "ekran_kayit_studyosu"), ("rehber", "ekran_rehber"),
                         ("kurulum", "ekran_kurulum")):
         p.git(anahtar)
